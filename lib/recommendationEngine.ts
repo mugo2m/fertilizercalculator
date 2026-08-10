@@ -1,4 +1,6 @@
 // lib/recommendationEngine.ts – COMPLETE (Kiswahili, French, Spanish, English all working)
+// UPDATED: Added 'mode' parameter to support 'fertilizer' mode (only groups 1-9)
+
 import { COUNTRY_CURRENCY_MAP } from '@/lib/config/currency';
 import { cropPestDiseaseMap, PestDisease } from '@/lib/data/pestDiseaseMapping';
 import swTranslations from '../public/locales/sw/common.json';
@@ -232,6 +234,7 @@ interface RecommendationInput {
   crop: string;
   crops: string[];
   farmerData: any;
+  mode?: 'full' | 'fertilizer'; // default 'full'
 }
 interface RecommendationOutput {
   list: string[];
@@ -242,7 +245,7 @@ interface RecommendationOutput {
 
 export async function generateRecommendations(input: RecommendationInput): Promise<RecommendationOutput> {
   const structuredList: any[] = [];
-  const { hasSoilTest, soilAnalysis, fertilizerPlan, crop, farmerData } = input;
+  const { hasSoilTest, soilAnalysis, fertilizerPlan, crop, farmerData, mode = 'full' } = input;
   const lowerCrop = crop.toLowerCase();
   const country = farmerData.country || 'kenya';
   const language = farmerData.language || 'en';
@@ -624,7 +627,23 @@ TOTAL: ${pp.totalGrams.toFixed(1)} grams (${pp.totalGuide})
     }
   });
 
+  // =====================================================
+  // If mode === 'fertilizer', STOP HERE (only groups 1-9)
+  // =====================================================
+  if (mode === 'fertilizer') {
+    // Build final output with only the generated structuredList
+    const list = structuredList.map(item => item.params?.content || '').filter(c => c);
+    // Provide a minimal financial advice (reuse the business tip)
+    const financialAdvice = isSwahili ? "Hakikisha unatumia mbolea kwa usahihi ili kuongeza faida yako." :
+                           isFrench ? "Assurez-vous d'utiliser l'engrais correctement pour maximiser votre profit." :
+                           isSpanish ? "Asegúrate de usar el fertilizante correctamente para maximizar tu ganancia." :
+                           "Make sure to use fertilizer correctly to maximize your profit.";
+    const structuredFinancialAdvice = { key: 'financial_advice_fertilizer', params: { content: financialAdvice } };
+    return { list, financialAdvice, structuredList, structuredFinancialAdvice };
+  }
+
   // ========== GROUP 10: DETAILED GROSS MARGIN TABLE ==========
+  // Only if mode !== 'fertilizer' (i.e., full mode)
   let actualYieldKg = farmerData.actualYieldKg || 0;
   let pricePerKg = farmerData.pricePerKg || 0;
   let actualCosts = farmerData.totalCosts || 0;
@@ -1232,6 +1251,7 @@ REMEMBER: Every practice you do well puts more money in your pocket.`;
     structuredList.push({ key: 'nutrition_benefits', params: { content: nutritionText } });
   }
 
+  // Build final output (full mode)
   const list = structuredList.map(item => item.params?.content || '').filter(c => c);
   const financialAdvice = isSwahili ? "Tazama uchambuzi wa kifedha hapo juu ili kuongeza faida yako." : (isFrench ? "Voyez l'analyse financière ci-dessus pour maximiser votre profit." : (isSpanish ? "Vea el análisis financiero arriba para maximizar su ganancia." : "See financial analysis above to maximize your profit."));
   const structuredFinancialAdvice = { key: 'financial_advice', params: { content: financialAdvice } };

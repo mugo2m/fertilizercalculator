@@ -1,4 +1,6 @@
 // app/api/vapi/generate/route.ts – FINAL: costs fixed + sentence line breaks (safe null checks)
+// UPDATED: mode parameter passed correctly to generateRecommendations
+
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/firebase/admin";
 import { soilTestInterpreter } from "@/lib/soilTestInterpreter";
@@ -42,6 +44,7 @@ function getCacheKey(inputs: any): string {
     spacing,
     storageMethod,
     wantsNutritionBenefits,
+    mode,
   } = inputs;
   return JSON.stringify({
     lang: userLanguage,
@@ -61,6 +64,7 @@ function getCacheKey(inputs: any): string {
     spacing,
     storage: storageMethod,
     wants: wantsNutritionBenefits,
+    mode: mode || 'full',
   });
 }
 
@@ -282,6 +286,10 @@ export async function POST(request: NextRequest) {
     const userLanguage = bodyLanguage || cookieLanguage || 'en';
     console.log(`🌐 Generating recommendations in language: ${userLanguage}`);
 
+    // Extract mode from body, default 'full'
+    const mode = body.mode || 'full';
+    console.log(`📌 Generation mode: ${mode}`);
+
     const {
       farmerName, phoneNumber, subCounty, ward, village, totalFarmSize, cultivatedAcres, waterSources,
       crops, cropVarieties, cropAcres, plantingDate, seedSource, spacing, seedRate,
@@ -483,7 +491,8 @@ export async function POST(request: NextRequest) {
       userLanguage, primaryCrop, hasDoneSoilTest, farmSize,
       soilTestPH, soilTestP, soilTestK, actualYieldKg: validatedYieldKg,
       pricePerKg: validatedPricePerKg, totalCosts, country, plantsDamaged,
-      deficiencySymptoms, deficiencyLocation, spacing, storageMethod, wantsNutritionBenefits
+      deficiencySymptoms, deficiencyLocation, spacing, storageMethod, wantsNutritionBenefits,
+      mode,
     });
 
     if (cache.has(cacheKey)) {
@@ -506,6 +515,7 @@ export async function POST(request: NextRequest) {
             fertilizerPlan: engineFertilizerPlan,
             crop: primaryCrop,
             crops: cropsArray,
+            mode: mode, // Pass mode as top-level property
             farmerData: {
               farmerName: farmerName || 'Farmer',
               usePlantingFertilizer, useTopdressingFertilizer,
@@ -529,6 +539,7 @@ export async function POST(request: NextRequest) {
               wantsNutritionBenefits: wantsNutritionBenefits === true || wantsNutritionBenefits === "Yes",
               currencySymbol: currencyConfig.symbol,
               currencyName: currencyConfig.name,
+              // mode no longer needed inside farmerData
             }
           }),
           600000,

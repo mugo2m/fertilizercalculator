@@ -468,111 +468,6 @@ const getPlantingQuantityQuestion = (crop: string) => {
   };
 };
 
-const getStorageQuestion = (crop: string) => {
-  const lowerCrop = crop.toLowerCase();
-
-  if (lowerCrop === "maize" || lowerCrop === "sorghum" || lowerCrop === "finger millet" || lowerCrop === "rice") {
-    return {
-      id: "storageMethod",
-      questionKey: "question_storage_grain",
-      type: "dropdown",
-      options: ["Hermetic bags", "Metallic silos", "Gunny bags", "Local cribs", "Sold immediately", "Other"],
-      sectionKey: "section_storage"
-    };
-  }
-  if (lowerCrop === "beans" || lowerCrop === "cowpeas" || lowerCrop === "green grams" || lowerCrop === "groundnuts" || lowerCrop === "pigeon peas" || lowerCrop === "bambara nuts") {
-    return {
-      id: "storageMethod",
-      questionKey: "question_storage_pulses",
-      type: "dropdown",
-      options: ["Hermetic bags", "Gunny bags", "Plastic containers", "Sold immediately", "Other"],
-      sectionKey: "section_storage"
-    };
-  }
-  if (lowerCrop === "irish potatoes" || lowerCrop === "sweet potatoes" || lowerCrop === "cassava" || lowerCrop === "yams" || lowerCrop === "taro") {
-    return {
-      id: "storageMethod",
-      questionKey: "question_storage_tubers",
-      type: "dropdown",
-      options: ["Cool dark room", "In-ground storage", "Sold immediately", "Processed into flour", "Other"],
-      sectionKey: "section_storage"
-    };
-  }
-  if (lowerCrop === "tomatoes" || lowerCrop === "onions" || lowerCrop === "cabbages" || lowerCrop === "chillies" || lowerCrop === "capsicums" || lowerCrop === "okra") {
-    return {
-      id: "storageMethod",
-      questionKey: "question_storage_vegetables",
-      type: "dropdown",
-      options: ["Sold immediately", "Cool storage", "Market delivery", "Other"],
-      sectionKey: "section_storage"
-    };
-  }
-  if (lowerCrop === "mangoes" || lowerCrop === "avocados" || lowerCrop === "oranges" || lowerCrop === "macadamia") {
-    return {
-      id: "storageMethod",
-      questionKey: "question_storage_fruits",
-      type: "dropdown",
-      options: ["Sold immediately", "Cool storage", "Processing", "Other"],
-      sectionKey: "section_storage"
-    };
-  }
-  if (lowerCrop === "tea" || lowerCrop === "coffee" || lowerCrop === "cocoa") {
-    return {
-      id: "storageMethod",
-      questionKey: "question_storage_perishable",
-      type: "dropdown",
-      options: ["Sold immediately", "Processing facility", "Drying and storage", "Other"],
-      sectionKey: "section_storage"
-    };
-  }
-
-  const cropType = getCropType(crop);
-  if (cropType === "herbs") {
-    return {
-      id: "storageMethod",
-      questionKey: "question_storage_perishable",
-      type: "dropdown",
-      options: ["Sold immediately", "Drying", "Cool storage", "Other"],
-      sectionKey: "section_storage"
-    };
-  }
-  if (cropType === "forage") {
-    return {
-      id: "storageMethod",
-      questionKey: "question_storage_generic",
-      type: "dropdown",
-      options: ["Fresh use", "Hay", "Silage", "Sold immediately", "Other"],
-      sectionKey: "section_storage"
-    };
-  }
-  if (cropType === "cover") {
-    return {
-      id: "storageMethod",
-      questionKey: "question_storage_generic",
-      type: "dropdown",
-      options: ["Left in field", "Sold as seed", "Other"],
-      sectionKey: "section_storage"
-    };
-  }
-  if (cropType === "medicinal") {
-    return {
-      id: "storageMethod",
-      questionKey: "question_storage_perishable",
-      type: "dropdown",
-      options: ["Sold immediately", "Processing", "Cool storage", "Other"],
-      sectionKey: "section_storage"
-    };
-  }
-
-  return {
-    id: "storageMethod",
-    questionKey: "question_storage_generic",
-    type: "dropdown",
-    options: ["Sold immediately", "Storage facility", "Cold storage", "Other"],
-    sectionKey: "section_storage"
-  };
-};
-
 // ========== NUTRIENT DROPDOWN ==========
 const NutrientDropdown = ({
   nutrient,
@@ -629,7 +524,7 @@ const CreateInterviewAgent = ({
   profileImage
 }: CreateInterviewAgentProps) => {
   const { t, i18n } = useTranslation();
-  const { setCountry, currency } = useCurrency(); // <-- added currency
+  const { setCountry, currency } = useCurrency();
   const [voiceEnabled, setVoiceEnabled] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [userTranscript, setUserTranscript] = useState("");
@@ -640,13 +535,13 @@ const CreateInterviewAgent = ({
   const nameUsageCountRef = useRef(0);
 
   const getSpokenCurrencyName = (): string => {
-  return currency.name; // e.g., "Kenyan Shillings", "CFA Franc", "Euro"
-};
+    return currency.name; // e.g., "Kenyan Shillings", "CFA Franc", "Euro"
+  };
 
   // Helper for display symbol (UI)
-const getDisplaySymbol = (): string => {
-  return currency.symbol; // e.g., "Ksh", "CF", "€", "$"
-};
+  const getDisplaySymbol = (): string => {
+    return currency.symbol; // e.g., "Ksh", "CF", "€", "$"
+  };
 
   // Safe translation helper
   const safeT = (key: string, params?: any): string => {
@@ -742,7 +637,6 @@ const getDisplaySymbol = (): string => {
     plantingLabourCost: "",
     weedingCost: "",
     harvestingCost: "",
-    // NEW COST FIELDS (replacing old)
     transportCostTotal: "",
     packagingCostTotal: "",
     miscellaneousCostTotal: "",
@@ -840,17 +734,17 @@ const getDisplaySymbol = (): string => {
   const retryCountRef = useRef(0);
   const maxRetries = 3;
 
- const mapI18nToVoiceLanguage = (i18nLang: string): string => {
-  switch (i18nLang) {
-    case 'sw': return 'sw-KE';
-    case 'fr': return 'fr-FR';
-    case 'es': return 'es-ES';
-    case 'en-GB': return 'en-GB';   // UK English
-    case 'en-US': return 'en-US';   // US English
-    case 'en': return 'en-US';      // default
-    default: return 'en-US';
-  }
-};
+  const mapI18nToVoiceLanguage = (i18nLang: string): string => {
+    switch (i18nLang) {
+      case 'sw': return 'sw-KE';
+      case 'fr': return 'fr-FR';
+      case 'es': return 'es-ES';
+      case 'en-GB': return 'en-GB';
+      case 'en-US': return 'en-US';
+      case 'en': return 'en-US';
+      default: return 'en-US';
+    }
+  };
 
   // ===== Sync voice language with global i18n language =====
   const previousLangRef = useRef<string>('');
@@ -869,152 +763,153 @@ const getDisplaySymbol = (): string => {
   }, [i18n.language, currentStep]);
 
   // ========== QUESTION DEFINITIONS ==========
-const countryQuestion = [
-  {
-    id: "country",
-    questionKey: "question_country",
-    type: "dropdown",
-    options: [
-      "algeria",
-      "anguilla",
-      "antigua and barbuda",
-      "argentina",
-      "australia",
-      "bahamas",
-      "barbados",
-      "belgium",
-      "belize",
-      "benin",
-      "bermuda",
-      "bolivia",
-      "bonaire",
-      "botswana",
-      "burkina faso",
-      "burundi",
-      "cameroon",
-      "canada",
-      "cape verde",
-      "cayman islands",
-      "central african republic",
-      "chad",
-      "chile",
-      "colombia",
-      "comoros",
-      "congo (brazzaville)",
-      "congo (kinshasa)",
-      "costa rica",
-      "cuba",
-      "curacao",
-      "djibouti",
-      "dominica",
-      "dominican republic",
-      "ecuador",
-      "egypt",
-      "el salvador",
-      "equatorial guinea",
-      "eritrea",
-      "eswatini",
-      "ethiopia",
-      "fiji",
-      "france",
-      "french guiana",
-      "french polynesia",
-      "gabon",
-      "gambia",
-      "ghana",
-      "gibraltar",
-      "grenada",
-      "guadeloupe",
-      "guam",
-      "guatemala",
-      "guernsey",
-      "guinea",
-      "guinea-bissau",
-      "guyana",
-      "haiti",
-      "honduras",
-      "india",
-      "ireland",
-      "isle of man",
-      "ivory coast",
-      "jamaica",
-      "jersey",
-      "kenya",
-      "kiribati",
-      "lesotho",
-      "liberia",
-      "libya",
-      "luxembourg",
-      "madagascar",
-      "malawi",
-      "malaysia",
-      "maldives",
-      "mali",
-      "malta",
-      "martinique",
-      "mauritania",
-      "mauritius",
-      "mayotte",
-      "mexico",
-      "monaco",
-      "montserrat",
-      "morocco",
-      "mozambique",
-      "namibia",
-      "new caledonia",
-      "new zealand",
-      "niger",
-      "nigeria",
-      "niue",
-      "norfolk island",
-      "panama",
-      "papua new guinea",
-      "paraguay",
-      "peru",
-      "philippines",
-      "puerto rico",
-      "reunion",
-      "rwanda",
-      "saint barthelemy",
-      "saint kitts and nevis",
-      "saint lucia",
-      "saint martin",
-      "saint pierre and miquelon",
-      "saint vincent and the grenadines",
-      "samoa",
-      "sao tome and principe",
-      "senegal",
-      "seychelles",
-      "sierra leone",
-      "singapore",
-      "sint maarten",
-      "solomon islands",
-      "somalia",
-      "south africa",
-      "south sudan",
-      "spain",
-      "sudan",
-      "suriname",
-      "switzerland",
-      "tanzania",
-      "togo",
-      "tokelau",
-      "trinidad and tobago",
-      "tunisia",
-      "turks and caicos islands",
-      "tuvalu",
-      "uganda",
-      "united kingdom",
-      "united states",
-      "uruguay",
-      "vanuatu",
-      "venezuela",
-      "zambia",
-      "zimbabwe"
-    ].sort((a, b) => a.localeCompare(b)),
-    sectionKey: "section_location"
-  }
-];
+  const countryQuestion = [
+    {
+      id: "country",
+      questionKey: "question_country",
+      type: "dropdown",
+      options: [
+        "algeria",
+        "anguilla",
+        "antigua and barbuda",
+        "argentina",
+        "australia",
+        "bahamas",
+        "barbados",
+        "belgium",
+        "belize",
+        "benin",
+        "bermuda",
+        "bolivia",
+        "bonaire",
+        "botswana",
+        "burkina faso",
+        "burundi",
+        "cameroon",
+        "canada",
+        "cape verde",
+        "cayman islands",
+        "central african republic",
+        "chad",
+        "chile",
+        "colombia",
+        "comoros",
+        "congo (brazzaville)",
+        "congo (kinshasa)",
+        "costa rica",
+        "cuba",
+        "curacao",
+        "djibouti",
+        "dominica",
+        "dominican republic",
+        "ecuador",
+        "egypt",
+        "el salvador",
+        "equatorial guinea",
+        "eritrea",
+        "eswatini",
+        "ethiopia",
+        "fiji",
+        "france",
+        "french guiana",
+        "french polynesia",
+        "gabon",
+        "gambia",
+        "ghana",
+        "gibraltar",
+        "grenada",
+        "guadeloupe",
+        "guam",
+        "guatemala",
+        "guernsey",
+        "guinea",
+        "guinea-bissau",
+        "guyana",
+        "haiti",
+        "honduras",
+        "india",
+        "ireland",
+        "isle of man",
+        "ivory coast",
+        "jamaica",
+        "jersey",
+        "kenya",
+        "kiribati",
+        "lesotho",
+        "liberia",
+        "libya",
+        "luxembourg",
+        "madagascar",
+        "malawi",
+        "malaysia",
+        "maldives",
+        "mali",
+        "malta",
+        "martinique",
+        "mauritania",
+        "mauritius",
+        "mayotte",
+        "mexico",
+        "monaco",
+        "montserrat",
+        "morocco",
+        "mozambique",
+        "namibia",
+        "new caledonia",
+        "new zealand",
+        "niger",
+        "nigeria",
+        "niue",
+        "norfolk island",
+        "panama",
+        "papua new guinea",
+        "paraguay",
+        "peru",
+        "philippines",
+        "puerto rico",
+        "reunion",
+        "rwanda",
+        "saint barthelemy",
+        "saint kitts and nevis",
+        "saint lucia",
+        "saint martin",
+        "saint pierre and miquelon",
+        "saint vincent and the grenadines",
+        "samoa",
+        "sao tome and principe",
+        "senegal",
+        "seychelles",
+        "sierra leone",
+        "singapore",
+        "sint maarten",
+        "solomon islands",
+        "somalia",
+        "south africa",
+        "south sudan",
+        "spain",
+        "sudan",
+        "suriname",
+        "switzerland",
+        "tanzania",
+        "togo",
+        "tokelau",
+        "trinidad and tobago",
+        "tunisia",
+        "turks and caicos islands",
+        "tuvalu",
+        "uganda",
+        "united kingdom",
+        "united states",
+        "uruguay",
+        "vanuatu",
+        "venezuela",
+        "zambia",
+        "zimbabwe"
+      ].sort((a, b) => a.localeCompare(b)),
+      sectionKey: "section_location"
+    }
+  ];
+
   const soilTestGatekeeperQuestion = [
     {
       id: "hasDoneSoilTest",
@@ -1067,40 +962,57 @@ const countryQuestion = [
     sectionKey: "section_crops"
   };
 
-  const saleDateQuestion = {
-    id: "saleDate",
-    questionKey: "question_sale_date",
-    type: "date",
-    minDate: new Date().toISOString().split('T')[0],
-    maxDate: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
-    sectionKey: "section_production"
-  };
+  const getCropSpecificQuestions = () => {
+    if (!farmerDetails.crops) return [];
+    const crop = farmerDetails.crops;
+    const spacingOptions = getSpacingOptions(crop);
 
-  const deficiencyQuestions = [
-    {
-      id: "deficiencySymptoms",
-      questionKey: "question_deficiency_symptoms",
-      type: "dropdown",
-      options: [
-        "Yellow leaves",
-        "Purple color",
-        "Burned edges",
-        "Yellow between veins",
-        "Stunted growth",
-        "Blossom end rot",
-        "Distorted new leaves",
-        "Other (specify)"
-      ],
-      sectionKey: "section_nutrition"
-    },
-    {
-      id: "deficiencyLocation",
-      questionKey: "question_deficiency_location",
-      type: "dropdown",
-      options: ["Older leaves (bottom)", "Younger leaves (top)", "Whole plant", "Fruits/flowers only"],
-      sectionKey: "section_nutrition"
-    }
-  ];
+    const varietyOptions = getVarietiesOptions(crop);
+    const hasVarieties = varietyOptions.length > 0;
+
+    return [
+      {
+        id: "cropVarieties",
+        questionKey: "question_crop_varieties",
+        type: hasVarieties ? "dropdown" : "text",
+        options: hasVarieties ? varietyOptions : [],
+        placeholder: hasVarieties ? "Select variety" : "e.g., H614",
+        sectionKey: "section_crops"
+      },
+      {
+        id: "cropAcres",
+        questionKey: "question_crop_acres",
+        type: "number",
+        step: "any",
+        placeholder: "e.g., 2.5",
+        sectionKey: "section_crops"
+      },
+      {
+        id: "season",
+        questionKey: "question_season",
+        type: "dropdown",
+        options: ["long rains", "short rains", "dry season"],
+        sectionKey: "section_crops"
+      },
+      {
+        id: "plantingDate",
+        questionKey: "question_planting_date",
+        type: "date",
+        minDate: "2024-01-01",
+        maxDate: new Date().toISOString().split('T')[0],
+        sectionKey: "section_crops"
+      },
+      getPlantingMaterialQuestion(crop),
+      {
+        id: "spacing",
+        questionKey: "question_spacing",
+        type: "dropdown",
+        options: spacingOptions.map(s => s.label),
+        sectionKey: "section_planting_density"
+      },
+      getPlantingQuantityQuestion(crop),
+    ];
+  };
 
   const nutrientDetailQuestions = [
     {
@@ -1127,258 +1039,6 @@ const countryQuestion = [
       dependsOn: { field: "hasDoneSoilTest", value: "Yes" },
       sectionKey: "section_fertilizer_selection"
     },
-  ];
-
-  const plantsDamagedQuestion = {
-    id: "plantsDamaged",
-    questionKey: "question_plants_damaged",
-    type: "number",
-    placeholder: "e.g., 50",
-    step: "any",
-    sectionKey: "section_pests"
-  };
-
-  // NEW: Forced Yes question for nutrition benefits
-  const nutritionBenefitsQuestion = {
-    id: "wantsNutritionBenefits",
-    questionKey: "question_wants_nutrition_benefits",
-    type: "button",
-    options: ["Yes"],
-    sectionKey: "section_nutrition"
-  };
-
-  const getCropSpecificQuestions = () => {
-    if (!farmerDetails.crops) return [];
-    const crop = farmerDetails.crops;
-    const spacingOptions = getSpacingOptions(crop);
-
-    const varietyOptions = getVarietiesOptions(crop);
-const hasVarieties = varietyOptions.length > 0;
-
-return [
-  {
-    id: "cropVarieties",
-    questionKey: "question_crop_varieties",
-    type: hasVarieties ? "dropdown" : "text",
-    options: hasVarieties ? varietyOptions : [],
-    placeholder: hasVarieties ? "Select variety" : "e.g., H614",
-    sectionKey: "section_crops"
-  },
-  {
-    id: "cropAcres",
-    questionKey: "question_crop_acres",
-    type: "number",
-    step: "any",
-    placeholder: "e.g., 2.5",
-    sectionKey: "section_crops"
-  },
-  {
-    id: "season",
-    questionKey: "question_season",
-    type: "dropdown",
-    options: ["long rains", "short rains", "dry season"],
-    sectionKey: "section_crops"
-  },
-  {
-    id: "plantingDate",
-    questionKey: "question_planting_date",
-    type: "date",
-    minDate: "2024-01-01",
-    maxDate: new Date().toISOString().split('T')[0],
-    sectionKey: "section_crops"
-  },
-  getPlantingMaterialQuestion(crop),
-  {
-    id: "spacing",
-    questionKey: "question_spacing",
-    type: "dropdown",
-    options: spacingOptions.map(s => s.label),
-    sectionKey: "section_planting_density"
-  },
-  getPlantingQuantityQuestion(crop),
-];
-  };
-
-  const getProductionQuestions = () => {
-    if (!farmerDetails.crops) return [];
-    const crop = farmerDetails.crops;
-    const unitOptions = ["kg"];
-    return [
-      {
-        id: "harvestUnit",
-        questionKey: "question_harvest_unit",
-        type: "dropdown",
-        options: unitOptions,
-        sectionKey: "section_production"
-      },
-      {
-        id: "actualYieldKg",
-        questionKey: "question_actual_yield_kg",
-        type: "number",
-        step: "any",
-        placeholder: safeT('enter_yield_kg_placeholder'),
-        sectionKey: "section_production"
-      },
-      {
-        id: "pricePerKg",
-        questionKey: "question_price_per_kg",
-        type: "number",
-        step: "any",
-        placeholder: safeT('enter_price_kg_placeholder'),
-        sectionKey: "section_production"
-      },
-      getStorageQuestion(crop)
-    ];
-  };
-
-  const farmWaterQuestions = [
-    {
-      id: "totalFarmSize",
-      questionKey: "question_total_farm_size",
-      type: "number",
-      step: "any",
-      placeholder: "e.g., 5",
-      sectionKey: "section_farm"
-    },
-    {
-      id: "waterSources",
-      questionKey: "question_water_sources",
-      type: "multiselect",
-      options: [
-        "Rainwater only",
-        "River only",
-        "Borehole only",
-        "River + Borehole",
-        "River + Borehole + Rainwater",
-        "None (dryland farming)"
-      ],
-      sectionKey: "section_water"
-    }
-  ];
-
-  const getPestQuestions = () => {
-    if (!farmerDetails.crops) return [];
-    const crop = farmerDetails.crops;
-    return [
-      {
-        id: "commonPests",
-        questionKey: "question_common_pests",
-        type: "multiselect",
-        options: getPestsOptions(crop),
-        sectionKey: "section_pests"
-      },
-      {
-        id: "commonDiseases",
-        questionKey: "question_common_diseases",
-        type: "multiselect",
-        options: getDiseasesOptions(crop),
-        sectionKey: "section_diseases"
-      },
-    ];
-  };
-
-  // UPDATED: getFinancialQuestions with new cost fields (total transport, packaging, miscellaneous)
-  const getFinancialQuestions = () => {
-    if (!farmerDetails.crops) return [];
-    const crop = farmerDetails.crops;
-    let questions = [
-      { id: "ploughingCost", questionKey: "question_ploughing_cost", type: "number", step: "any", placeholder: "e.g., 7000", sectionKey: "section_finance" },
-      { id: "plantingLabourCost", questionKey: "question_planting_labour_cost", type: "number", step: "any", placeholder: "e.g., 2000", sectionKey: "section_finance" },
-      { id: "weedingCost", questionKey: "question_weeding_cost", type: "number", step: "any", placeholder: "e.g., 2500", sectionKey: "section_finance" },
-      { id: "harvestingCost", questionKey: "question_harvesting_cost", type: "number", step: "any", placeholder: "e.g., 2000", sectionKey: "section_finance" },
-      { id: "transportCostTotal", questionKey: "question_transport_cost_total", type: "number", step: "any", placeholder: "e.g., 5000", sectionKey: "section_finance" },
-      { id: "packagingCostTotal", questionKey: "question_packaging_cost_total", type: "number", step: "any", placeholder: "e.g., 2000", sectionKey: "section_finance" },
-      { id: "miscellaneousCostTotal", questionKey: "question_miscellaneous_cost_total", type: "number", step: "any", placeholder: "e.g., 1000", sectionKey: "section_finance" },
-    ];
-    if (!needsPlantingMaterialCost(crop)) {
-      questions.unshift({ id: "seedCost", questionKey: "question_seed_cost", type: "number", placeholder: "e.g., 180", step: "any", sectionKey: "section_finance" });
-    }
-    if (needsPlantingMaterialCost(crop)) {
-      questions.unshift(getPlantingMaterialCostQuestion(crop));
-    }
-    questions.push({ id: "calciticLimePricePerBag", questionKey: "question_lime_price", type: "number", placeholder: "e.g., 300", step: "any", sectionKey: "section_finance" });
-    questions.push({ id: "dolomiticLimePricePerBag", questionKey: "question_dolomitic_lime_price", type: "number", placeholder: "e.g., 300", step: "any", sectionKey: "section_finance" });
-    return questions;
-  };
-
-  const conservationQuestion = [
-    {
-      id: "conservationPractices",
-      questionKey: "question_conservation_practices",
-      type: "multiselect",
-      options: [
-        "Organic manure",
-        "Terracing",
-        "Mulching",
-        "Cover crops",
-        "Rainwater harvesting",
-        "Contour farming",
-        "None"
-      ],
-      sectionKey: "section_conservation"
-    }
-  ];
-
-  const challengesQuestions = [
-    {
-      id: "productionChallenges",
-      questionKey: "question_production_challenges",
-      type: "multiselect",
-      options: [
-        "Pests", "Diseases", "Drought", "Floods", "Poor soil fertility",
-        "High input costs", "Labor shortage", "Weeds", "Wild animals",
-        "Fall armyworm", "Stalk borers", "Aphids", "Whiteflies",
-        "Maize streak virus", "Leaf rust", "Blight", "Other"
-      ],
-      sectionKey: "section_challenges"
-    },
-    {
-      id: "marketingChallenges",
-      questionKey: "question_marketing_challenges",
-      type: "multiselect",
-      options: [
-        "Low prices", "Price fluctuations", "No reliable buyer",
-        "Transport costs", "Brokers/middlemen", "Post-harvest losses",
-        "No storage", "Perishability", "Other"
-      ],
-      sectionKey: "section_challenges"
-    },
-    {
-      id: "climateChallenges",
-      questionKey: "question_climate_challenges",
-      type: "multiselect",
-      options: [
-        "Unreliable rains", "Drought", "Floods", "Hailstorms",
-        "Strong winds", "Extreme heat", "Late rains", "Early cessation",
-        "Other"
-      ],
-      sectionKey: "section_challenges"
-    },
-    {
-      id: "financialChallenges",
-      questionKey: "question_financial_challenges",
-      type: "multiselect",
-      options: [
-        "No capital", "No loans", "High interest rates",
-        "No subsidies", "High input costs", "Cash flow problems",
-        "Debt", "Other"
-      ],
-      sectionKey: "section_challenges"
-    },
-  ];
-
-  const personalLocationQuestions = [
-    {
-      id: "farmerName",
-      questionKey: "question_farmer_name",
-      type: "text",
-      placeholder: "e.g., John Mugo",
-      sectionKey: "section_personal"
-    },
-    { id: "county", questionKey: "question_county", type: "text", placeholder: "e.g., Bungoma", sectionKey: "section_location" },
-    { id: "subCounty", questionKey: "question_sub_county", type: "text", placeholder: "e.g., Kimilili", sectionKey: "section_location" },
-    { id: "ward", questionKey: "question_ward", type: "text", placeholder: "e.g., Kimilili", sectionKey: "section_location" },
-    { id: "village", questionKey: "question_village", type: "text", placeholder: "e.g., Sikulu", sectionKey: "section_location" },
   ];
 
   const soilTestDetailsQuestions = [
@@ -1537,58 +1197,24 @@ return [
     },
   ];
 
-  const fertilizerQuestionsWithoutSoilTest = [
+  // Lime price questions (kept from financial group)
+  const limePriceQuestions = [
+    { id: "calciticLimePricePerBag", questionKey: "question_lime_price", type: "number", placeholder: "e.g., 300", step: "any", sectionKey: "section_finance" },
+    { id: "dolomiticLimePricePerBag", questionKey: "question_dolomitic_lime_price", type: "number", placeholder: "e.g., 300", step: "any", sectionKey: "section_finance" }
+  ];
+
+  const personalLocationQuestions = [
     {
-      id: "plantingFertilizerType",
-      questionKey: "question_planting_fertilizer_type",
-      type: "dropdown",
-      options: plantingFertilizerOptions.map(opt => opt.label),
-      dependsOn: { field: "hasDoneSoilTest", value: "No" },
-      sectionKey: "section_fertilizer_selection"
+      id: "farmerName",
+      questionKey: "question_farmer_name",
+      type: "text",
+      placeholder: "e.g., John Mugo",
+      sectionKey: "section_personal"
     },
-    {
-      id: "plantingFertilizerQuantity",
-      questionKey: "question_planting_fertilizer_quantity",
-      type: "number",
-      placeholder: "e.g., 50 kg",
-      step: "any",
-      dependsOn: { field: "hasDoneSoilTest", value: "No" },
-      sectionKey: "section_fertilizer_selection"
-    },
-    {
-      id: "topdressingFertilizerType",
-      questionKey: "question_topdressing_fertilizer_type",
-      type: "dropdown",
-      options: topdressingFertilizerOptions.map(opt => opt.label),
-      dependsOn: { field: "hasDoneSoilTest", value: "No" },
-      sectionKey: "section_fertilizer_selection"
-    },
-    {
-      id: "topdressingFertilizerQuantity",
-      questionKey: "question_topdressing_fertilizer_quantity",
-      type: "number",
-      placeholder: "e.g., 50 kg",
-      step: "any",
-      dependsOn: { field: "hasDoneSoilTest", value: "No" },
-      sectionKey: "section_fertilizer_selection"
-    },
-    {
-      id: "potassiumFertilizerType",
-      questionKey: "question_potassium_fertilizer_type",
-      type: "dropdown",
-      options: potassiumFertilizerOptions.map(opt => opt.label),
-      dependsOn: { field: "hasDoneSoilTest", value: "No" },
-      sectionKey: "section_fertilizer_selection"
-    },
-    {
-      id: "potassiumFertilizerQuantity",
-      questionKey: "question_potassium_fertilizer_quantity",
-      type: "number",
-      placeholder: "e.g., 50 kg",
-      step: "any",
-      dependsOn: { field: "hasDoneSoilTest", value: "No", field2: "potassiumFertilizerType", valueNot: "None - I don't use potassium" },
-      sectionKey: "section_fertilizer_selection"
-    },
+    { id: "county", questionKey: "question_county", type: "text", placeholder: "e.g., Bungoma", sectionKey: "section_location" },
+    { id: "subCounty", questionKey: "question_sub_county", type: "text", placeholder: "e.g., Kimilili", sectionKey: "section_location" },
+    { id: "ward", questionKey: "question_ward", type: "text", placeholder: "e.g., Kimilili", sectionKey: "section_location" },
+    { id: "village", questionKey: "question_village", type: "text", placeholder: "e.g., Sikulu", sectionKey: "section_location" },
   ];
 
   // Helper to get fertilizer ID from label
@@ -1620,43 +1246,32 @@ return [
     });
   }, [farmerDetails]);
 
-  // Build all questions
+  // Build all questions - FERTILIZER FOCUSED, with personal location at the end
   const getAllQuestions = useCallback(() => {
     let questions = [];
+    // 1. Country (stays at the beginning – affects currency/language)
     questions = [...questions, ...countryQuestion];
+    // 2. Soil test gatekeeper
     questions = [...questions, ...soilTestGatekeeperQuestion];
+    // 3. Crop selection
     questions = [...questions, cropSelectionQuestion];
-    questions = [...questions, saleDateQuestion];
+    // 4. Crop‑specific questions (variety, acres, season, planting date, material, spacing, seed rate)
     if (farmerDetails.crops) {
       questions = [...questions, ...getCropSpecificQuestions()];
     }
-    if (farmerDetails.crops) {
-      questions = [...questions, ...getProductionQuestions()];
-    }
+    // 5. Soil test details + recommendations + fertilizer selection (only if Yes)
     if (farmerDetails.hasDoneSoilTest === "Yes") {
       questions = [...questions, ...soilTestDetailsQuestions];
       questions = [...questions, ...fertilizerSelectionQuestions];
       questions = [...questions, ...nutrientDetailQuestions];
-    } else if (farmerDetails.hasDoneSoilTest === "No") {
-      questions = [...questions, ...fertilizerQuestionsWithoutSoilTest];
+      questions = [...questions, ...limePriceQuestions];
     }
-    questions = [...questions, ...farmWaterQuestions];
-    if (farmerDetails.crops) {
-      questions = [...questions, ...getPestQuestions()];
-    }
-    questions = [...questions, plantsDamagedQuestion];
-    if (farmerDetails.crops) {
-      questions = [...questions, ...getFinancialQuestions()];
-    }
-    if (farmerDetails.crops) {
-      questions = [...questions, ...deficiencyQuestions];
-    }
-    questions = [...questions, nutritionBenefitsQuestion];
-    questions = [...questions, ...conservationQuestion];
-    questions = [...questions, ...challengesQuestions];
+    // ============================================================
+    // 🔴 MOVED TO THE EXTREME END: Farmer Name, County, Sub‑county, Ward, Village
+    // ============================================================
     questions = [...questions, ...personalLocationQuestions];
     return questions;
-  }, [farmerDetails]);
+  }, [farmerDetails, getCropSpecificQuestions]);
 
   const allQuestions = useMemo(() => getAllQuestions(), [getAllQuestions]);
   const visibleQuestions = useMemo(() => filterQuestions(allQuestions), [allQuestions, filterQuestions]);
@@ -1765,227 +1380,229 @@ return [
       isMounted = false;
     };
   }, [voiceEnabled, safeT, recognitionLanguage]);
-// ---------- ENHANCED VOICE SELECTION (FEMALE-ONLY, UK/US SEPARATED) ----------
-const getBestVoiceForLanguage = async (language: string): Promise<SpeechSynthesisVoice | null> => {
-  console.log(`getBestVoiceForLanguage: looking for ${language}`);
 
-  const waitForVoices = (): Promise<SpeechSynthesisVoice[]> => {
-    return new Promise((resolve) => {
-      const voices = window.speechSynthesis.getVoices();
-      if (voices.length) {
-        console.log(`Initial voices loaded: ${voices.length}`);
-        resolve(voices);
-        return;
-      }
-      const onChanged = () => {
-        const newVoices = window.speechSynthesis.getVoices();
-        if (newVoices.length) {
-          window.speechSynthesis.onvoiceschanged = null;
-          console.log(`Voices loaded via onvoiceschanged: ${newVoices.length}`);
-          resolve(newVoices);
+  // ---------- ENHANCED VOICE SELECTION (FEMALE-ONLY, UK/US SEPARATED) ----------
+  const getBestVoiceForLanguage = async (language: string): Promise<SpeechSynthesisVoice | null> => {
+    console.log(`getBestVoiceForLanguage: looking for ${language}`);
+
+    const waitForVoices = (): Promise<SpeechSynthesisVoice[]> => {
+      return new Promise((resolve) => {
+        const voices = window.speechSynthesis.getVoices();
+        if (voices.length) {
+          console.log(`Initial voices loaded: ${voices.length}`);
+          resolve(voices);
+          return;
         }
-      };
-      window.speechSynthesis.onvoiceschanged = onChanged;
-      setTimeout(() => {
-        window.speechSynthesis.onvoiceschanged = null;
-        console.log('Voices load timeout, using current list');
-        resolve(window.speechSynthesis.getVoices());
-      }, 3000);
-    });
-  };
+        const onChanged = () => {
+          const newVoices = window.speechSynthesis.getVoices();
+          if (newVoices.length) {
+            window.speechSynthesis.onvoiceschanged = null;
+            console.log(`Voices loaded via onvoiceschanged: ${newVoices.length}`);
+            resolve(newVoices);
+          }
+        };
+        window.speechSynthesis.onvoiceschanged = onChanged;
+        setTimeout(() => {
+          window.speechSynthesis.onvoiceschanged = null;
+          console.log('Voices load timeout, using current list');
+          resolve(window.speechSynthesis.getVoices());
+        }, 3000);
+      });
+    };
 
-  // Helper for UK female voices
-  const findBritishEnglishFemale = (voices: SpeechSynthesisVoice[]): SpeechSynthesisVoice | null => {
-    const femaleNames = ['libby',
-      'hazel', 'susan',  'maisie', 'sonia', 'kate', 'victoria', 'millie', 'olivia',
-      'google uk english female', 'microsoft hazel', 'microsoft susan', 'microsoft libby',
-      'microsoft maisie', 'microsoft sonia', 'british english female', 'uk english female'
-    ];
-    for (const name of femaleNames) {
-      const voice = voices.find(v => v.lang === 'en-GB' && v.name.toLowerCase().includes(name));
-      if (voice) {
-        console.log(`✅ Found British female voice: ${voice.name} (${voice.lang})`);
-        return voice;
+    // Helper for UK female voices
+    const findBritishEnglishFemale = (voices: SpeechSynthesisVoice[]): SpeechSynthesisVoice | null => {
+      const femaleNames = ['libby',
+        'hazel', 'susan',  'maisie', 'sonia', 'kate', 'victoria', 'millie', 'olivia',
+        'google uk english female', 'microsoft hazel', 'microsoft susan', 'microsoft libby',
+        'microsoft maisie', 'microsoft sonia', 'british english female', 'uk english female'
+      ];
+      for (const name of femaleNames) {
+        const voice = voices.find(v => v.lang === 'en-GB' && v.name.toLowerCase().includes(name));
+        if (voice) {
+          console.log(`✅ Found British female voice: ${voice.name} (${voice.lang})`);
+          return voice;
+        }
       }
-    }
-    // Fallback: any en-GB voice that is not explicitly male
-    const maleIndicators = ['george', 'ryan', 'thomas', 'david', 'mark', 'james', 'john', 'paul', 'michael'];
-    const anyBritishFemale = voices.find(v => v.lang === 'en-GB' && !maleIndicators.some(m => v.name.toLowerCase().includes(m)));
-    if (anyBritishFemale) {
-      console.log(`⚠️ Using non-male British voice: ${anyBritishFemale.name}`);
-      return anyBritishFemale;
-    }
-    const anyBritish = voices.find(v => v.lang === 'en-GB');
-    if (anyBritish) console.log(`⚠️ Falling back to any British voice: ${anyBritish.name}`);
-    return anyBritish || null;
-  };
-
-  // Helper for US female voices
-  const findAmericanEnglishFemale = (voices: SpeechSynthesisVoice[]): SpeechSynthesisVoice | null => {
-    const femaleNames = ['zira',
-      'samantha', 'victoria', 'jenny', 'aria', 'google us english female',
-      'microsoft jenny', 'microsoft zira', 'microsoft aria', 'us english female'
-    ];
-    for (const name of femaleNames) {
-      const voice = voices.find(v => v.lang === 'en-US' && v.name.toLowerCase().includes(name));
-      if (voice) {
-        console.log(`✅ Found American female voice: ${voice.name} (${voice.lang})`);
-        return voice;
+      // Fallback: any en-GB voice that is not explicitly male
+      const maleIndicators = ['george', 'ryan', 'thomas', 'david', 'mark', 'james', 'john', 'paul', 'michael'];
+      const anyBritishFemale = voices.find(v => v.lang === 'en-GB' && !maleIndicators.some(m => v.name.toLowerCase().includes(m)));
+      if (anyBritishFemale) {
+        console.log(`⚠️ Using non-male British voice: ${anyBritishFemale.name}`);
+        return anyBritishFemale;
       }
-    }
-    const maleIndicators = ['david', 'mark', 'james', 'john', 'paul', 'michael', 'alex', 'thomas'];
-    const anyFemale = voices.find(v => v.lang === 'en-US' && !maleIndicators.some(m => v.name.toLowerCase().includes(m)));
-    if (anyFemale) {
-      console.log(`⚠️ Using non-male American voice: ${anyFemale.name}`);
-      return anyFemale;
-    }
-    const anyUS = voices.find(v => v.lang === 'en-US');
-    if (anyUS) console.log(`⚠️ Falling back to any American voice: ${anyUS.name}`);
-    return anyUS || null;
-  };
+      const anyBritish = voices.find(v => v.lang === 'en-GB');
+      if (anyBritish) console.log(`⚠️ Falling back to any British voice: ${anyBritish.name}`);
+      return anyBritish || null;
+    };
 
-  const findFrenchVoice = (voices: SpeechSynthesisVoice[]): SpeechSynthesisVoice | null => {
-    let vivienne = voices.find(v => v.lang.startsWith('fr') && v.name.toLowerCase().includes('vivienne'));
-    if (vivienne) return vivienne;
-    const frenchFemale = voices.find(v => v.lang.startsWith('fr') &&
-      (v.name.toLowerCase().includes('denise') ||
-       v.name.toLowerCase().includes('google français female') ||
-       v.name.toLowerCase().includes('marie') ||
-       v.name.toLowerCase().includes('chloe')));
-    if (frenchFemale) return frenchFemale;
-    const anyFrench = voices.find(v => v.lang.startsWith('fr'));
-    return anyFrench || null;
-  };
+    // Helper for US female voices
+    const findAmericanEnglishFemale = (voices: SpeechSynthesisVoice[]): SpeechSynthesisVoice | null => {
+      const femaleNames = ['zira',
+        'samantha', 'victoria', 'jenny', 'aria', 'google us english female',
+        'microsoft jenny', 'microsoft zira', 'microsoft aria', 'us english female'
+      ];
+      for (const name of femaleNames) {
+        const voice = voices.find(v => v.lang === 'en-US' && v.name.toLowerCase().includes(name));
+        if (voice) {
+          console.log(`✅ Found American female voice: ${voice.name} (${voice.lang})`);
+          return voice;
+        }
+      }
+      const maleIndicators = ['david', 'mark', 'james', 'john', 'paul', 'michael', 'alex', 'thomas'];
+      const anyFemale = voices.find(v => v.lang === 'en-US' && !maleIndicators.some(m => v.name.toLowerCase().includes(m)));
+      if (anyFemale) {
+        console.log(`⚠️ Using non-male American voice: ${anyFemale.name}`);
+        return anyFemale;
+      }
+      const anyUS = voices.find(v => v.lang === 'en-US');
+      if (anyUS) console.log(`⚠️ Falling back to any American voice: ${anyUS.name}`);
+      return anyUS || null;
+    };
 
-  const findSpanishVoice = (voices: SpeechSynthesisVoice[]): SpeechSynthesisVoice | null => {
-    const femaleNames = ['helena',
-      'elena', 'ximena', 'maria', 'paloma', 'sofia', 'catalina', 'salome', 'belkys',
-      'ramona', 'andrea', 'lorena', 'teresa', 'marta', 'karla', 'dalia', 'yolanda',
-      'margarita', 'tania', 'camila', 'karina', 'elvira', 'valentina', 'paola',
-      'michelle', 'gabriela', 'lucia', 'laura', 'fernanda', 'victoria', 'monica',
-      'paulina', 'sabina',  'florencia', 'josefina', 'marcela', 'beatriz'
-    ];
-    for (const name of femaleNames) {
-      const voice = voices.find(v =>
+    const findFrenchVoice = (voices: SpeechSynthesisVoice[]): SpeechSynthesisVoice | null => {
+      let vivienne = voices.find(v => v.lang.startsWith('fr') && v.name.toLowerCase().includes('vivienne'));
+      if (vivienne) return vivienne;
+      const frenchFemale = voices.find(v => v.lang.startsWith('fr') &&
+        (v.name.toLowerCase().includes('denise') ||
+         v.name.toLowerCase().includes('google français female') ||
+         v.name.toLowerCase().includes('marie') ||
+         v.name.toLowerCase().includes('chloe')));
+      if (frenchFemale) return frenchFemale;
+      const anyFrench = voices.find(v => v.lang.startsWith('fr'));
+      return anyFrench || null;
+    };
+
+    const findSpanishVoice = (voices: SpeechSynthesisVoice[]): SpeechSynthesisVoice | null => {
+      const femaleNames = ['helena',
+        'elena', 'ximena', 'maria', 'paloma', 'sofia', 'catalina', 'salome', 'belkys',
+        'ramona', 'andrea', 'lorena', 'teresa', 'marta', 'karla', 'dalia', 'yolanda',
+        'margarita', 'tania', 'camila', 'karina', 'elvira', 'valentina', 'paola',
+        'michelle', 'gabriela', 'lucia', 'laura', 'fernanda', 'victoria', 'monica',
+        'paulina', 'sabina',  'florencia', 'josefina', 'marcela', 'beatriz'
+      ];
+      for (const name of femaleNames) {
+        const voice = voices.find(v =>
+          v.lang.startsWith('es') &&
+          v.name.toLowerCase().includes(name)
+        );
+        if (voice) {
+          console.log(`✅ Found female Spanish voice: ${voice.name} (${voice.lang})`);
+          return voice;
+        }
+      }
+      const nonMale = voices.find(v =>
         v.lang.startsWith('es') &&
-        v.name.toLowerCase().includes(name)
+        !v.name.toLowerCase().includes('alvaro') &&
+        !v.name.toLowerCase().includes('jorge') &&
+        !v.name.toLowerCase().includes('manuel') &&
+        !v.name.toLowerCase().includes('andres') &&
+        !v.name.toLowerCase().includes('carlos') &&
+        !v.name.toLowerCase().includes('juan') &&
+        !v.name.toLowerCase().includes('luis') &&
+        !v.name.toLowerCase().includes('rodrigo') &&
+        !v.name.toLowerCase().includes('javier') &&
+        !v.name.toLowerCase().includes('federico') &&
+        !v.name.toLowerCase().includes('victor') &&
+        !v.name.toLowerCase().includes('mateo') &&
+        !v.name.toLowerCase().includes('sebastian') &&
+        !v.name.toLowerCase().includes('gonzalo') &&
+        !v.name.toLowerCase().includes('lorenzo') &&
+        !v.name.toLowerCase().includes('marcelo') &&
+        !v.name.toLowerCase().includes('tomas') &&
+        !v.name.toLowerCase().includes('emilio') &&
+        !v.name.toLowerCase().includes('alonso')
       );
-      if (voice) {
-        console.log(`✅ Found female Spanish voice: ${voice.name} (${voice.lang})`);
-        return voice;
+      if (nonMale) {
+        console.log(`⚠️ No exact female Spanish voice, using fallback: ${nonMale.name}`);
+        return nonMale;
       }
+      console.warn('❌ No female Spanish voice found – skipping Spanish');
+      return null;
+    };
+
+    const findSwahiliVoice = (voices: SpeechSynthesisVoice[]): SpeechSynthesisVoice | null => {
+      let rafiki = voices.find(v => v.lang === 'sw-KE' && v.name.toLowerCase().includes('rafiki'));
+      if (rafiki) return rafiki;
+      const anySwahili = voices.find(v => v.lang === 'sw-KE');
+      return anySwahili || null;
+    };
+
+    let voices = await waitForVoices();
+    if (!voices.length) return null;
+
+    // --- ENGLISH (UK) ---
+    if (language === 'en-GB' || language === 'en-UK' || language.toLowerCase().includes('british')) {
+      let britishVoice = findBritishEnglishFemale(voices);
+      let attempts = 0;
+      while (!britishVoice && attempts < 5) {
+        await new Promise(resolve => setTimeout(resolve, 1000));
+        voices = window.speechSynthesis.getVoices();
+        britishVoice = findBritishEnglishFemale(voices);
+        attempts++;
+      }
+      if (britishVoice) return britishVoice;
     }
-    const nonMale = voices.find(v =>
-      v.lang.startsWith('es') &&
-      !v.name.toLowerCase().includes('alvaro') &&
-      !v.name.toLowerCase().includes('jorge') &&
-      !v.name.toLowerCase().includes('manuel') &&
-      !v.name.toLowerCase().includes('andres') &&
-      !v.name.toLowerCase().includes('carlos') &&
-      !v.name.toLowerCase().includes('juan') &&
-      !v.name.toLowerCase().includes('luis') &&
-      !v.name.toLowerCase().includes('rodrigo') &&
-      !v.name.toLowerCase().includes('javier') &&
-      !v.name.toLowerCase().includes('federico') &&
-      !v.name.toLowerCase().includes('victor') &&
-      !v.name.toLowerCase().includes('mateo') &&
-      !v.name.toLowerCase().includes('sebastian') &&
-      !v.name.toLowerCase().includes('gonzalo') &&
-      !v.name.toLowerCase().includes('lorenzo') &&
-      !v.name.toLowerCase().includes('marcelo') &&
-      !v.name.toLowerCase().includes('tomas') &&
-      !v.name.toLowerCase().includes('emilio') &&
-      !v.name.toLowerCase().includes('alonso')
-    );
-    if (nonMale) {
-      console.log(`⚠️ No exact female Spanish voice, using fallback: ${nonMale.name}`);
-      return nonMale;
+
+    // --- ENGLISH (US) ---
+    if (language === 'en-US') {
+      let usVoice = findAmericanEnglishFemale(voices);
+      let attempts = 0;
+      while (!usVoice && attempts < 5) {
+        await new Promise(resolve => setTimeout(resolve, 1000));
+        voices = window.speechSynthesis.getVoices();
+        usVoice = findAmericanEnglishFemale(voices);
+        attempts++;
+      }
+      if (usVoice) return usVoice;
     }
-    console.warn('❌ No female Spanish voice found – skipping Spanish');
-    return null;
+
+    // --- FRENCH ---
+    if (language === 'fr-FR' || language === 'fr-CA' || language.startsWith('fr')) {
+      let frenchVoice = findFrenchVoice(voices);
+      let attempts = 0;
+      while (!frenchVoice && attempts < 5) {
+        await new Promise(resolve => setTimeout(resolve, 1000));
+        voices = window.speechSynthesis.getVoices();
+        frenchVoice = findFrenchVoice(voices);
+        attempts++;
+      }
+      if (frenchVoice) return frenchVoice;
+    }
+
+    // --- SPANISH ---
+    if (language === 'es-ES' || language.startsWith('es')) {
+      let spanishVoice = findSpanishVoice(voices);
+      let attempts = 0;
+      while (!spanishVoice && attempts < 5) {
+        await new Promise(resolve => setTimeout(resolve, 1000));
+        voices = window.speechSynthesis.getVoices();
+        spanishVoice = findSpanishVoice(voices);
+        attempts++;
+      }
+      if (spanishVoice) return spanishVoice;
+      console.warn('No female Spanish voice available – falling back to next language');
+    }
+
+    // --- SWAHILI ---
+    if (language === 'sw-KE' || language === 'sw-TZ' || language.startsWith('sw')) {
+      let swahiliVoice = findSwahiliVoice(voices);
+      let attempts = 0;
+      while (!swahiliVoice && attempts < 5) {
+        await new Promise(resolve => setTimeout(resolve, 1000));
+        voices = window.speechSynthesis.getVoices();
+        swahiliVoice = findSwahiliVoice(voices);
+        attempts++;
+      }
+      if (swahiliVoice) return swahiliVoice;
+    }
+
+    // Ultimate fallback: any English voice (non‑male preferred)
+    const anyEnglish = voices.find(v => v.lang.startsWith('en') && !v.name.toLowerCase().includes('male'));
+    if (anyEnglish) return anyEnglish;
+    return voices[0] || null;
   };
 
-  const findSwahiliVoice = (voices: SpeechSynthesisVoice[]): SpeechSynthesisVoice | null => {
-    let rafiki = voices.find(v => v.lang === 'sw-KE' && v.name.toLowerCase().includes('rafiki'));
-    if (rafiki) return rafiki;
-    const anySwahili = voices.find(v => v.lang === 'sw-KE');
-    return anySwahili || null;
-  };
-
-  let voices = await waitForVoices();
-  if (!voices.length) return null;
-
-  // --- ENGLISH (UK) ---
-  if (language === 'en-GB' || language === 'en-UK' || language.toLowerCase().includes('british')) {
-    let britishVoice = findBritishEnglishFemale(voices);
-    let attempts = 0;
-    while (!britishVoice && attempts < 5) {
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      voices = window.speechSynthesis.getVoices();
-      britishVoice = findBritishEnglishFemale(voices);
-      attempts++;
-    }
-    if (britishVoice) return britishVoice;
-  }
-
-  // --- ENGLISH (US) ---
-  if (language === 'en-US') {
-    let usVoice = findAmericanEnglishFemale(voices);
-    let attempts = 0;
-    while (!usVoice && attempts < 5) {
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      voices = window.speechSynthesis.getVoices();
-      usVoice = findAmericanEnglishFemale(voices);
-      attempts++;
-    }
-    if (usVoice) return usVoice;
-  }
-
-  // --- FRENCH ---
-  if (language === 'fr-FR' || language === 'fr-CA' || language.startsWith('fr')) {
-    let frenchVoice = findFrenchVoice(voices);
-    let attempts = 0;
-    while (!frenchVoice && attempts < 5) {
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      voices = window.speechSynthesis.getVoices();
-      frenchVoice = findFrenchVoice(voices);
-      attempts++;
-    }
-    if (frenchVoice) return frenchVoice;
-  }
-
-  // --- SPANISH ---
-  if (language === 'es-ES' || language.startsWith('es')) {
-    let spanishVoice = findSpanishVoice(voices);
-    let attempts = 0;
-    while (!spanishVoice && attempts < 5) {
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      voices = window.speechSynthesis.getVoices();
-      spanishVoice = findSpanishVoice(voices);
-      attempts++;
-    }
-    if (spanishVoice) return spanishVoice;
-    console.warn('No female Spanish voice available – falling back to next language');
-  }
-
-  // --- SWAHILI ---
-  if (language === 'sw-KE' || language === 'sw-TZ' || language.startsWith('sw')) {
-    let swahiliVoice = findSwahiliVoice(voices);
-    let attempts = 0;
-    while (!swahiliVoice && attempts < 5) {
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      voices = window.speechSynthesis.getVoices();
-      swahiliVoice = findSwahiliVoice(voices);
-      attempts++;
-    }
-    if (swahiliVoice) return swahiliVoice;
-  }
-
-  // Ultimate fallback: any English voice (non‑male preferred)
-  const anyEnglish = voices.find(v => v.lang.startsWith('en') && !v.name.toLowerCase().includes('male'));
-  if (anyEnglish) return anyEnglish;
-  return voices[0] || null;
-};
   // ========== UPDATED streamQuestionWithVoice (dynamic currency replacement) ==========
   const streamQuestionWithVoice = async (fullText: string) => {
     if (!voiceEnabled || !window.speechSynthesis) {
@@ -2020,10 +1637,10 @@ const getBestVoiceForLanguage = async (language: string): Promise<SpeechSynthesi
     utterance.lang = recognitionLanguage;
 
     const bestVoice = await getBestVoiceForLanguage(recognitionLanguage);
-if (bestVoice) {
-  utterance.voice = bestVoice;
-  console.log(`🔊 Speaking with voice: ${bestVoice.name} (${bestVoice.lang})`);
-}
+    if (bestVoice) {
+      utterance.voice = bestVoice;
+      console.log(`🔊 Speaking with voice: ${bestVoice.name} (${bestVoice.lang})`);
+    }
     setIsSpeaking(true);
 
     let wordIndex = 0;
@@ -2130,10 +1747,6 @@ if (bestVoice) {
       acknowledgment = safeT('ack_dolomitic_lime_price', { answer: spokenAnswer });
     } else if (fieldId === "targetYield") {
       acknowledgment = safeT('ack_target_yield_kg', { answer: spokenAnswer });
-    } else if (fieldId === "actualYieldKg") {
-      acknowledgment = safeT('ack_actual_yield_kg', { answer: spokenAnswer });
-    } else if (fieldId === "pricePerKg") {
-      acknowledgment = safeT('ack_price_per_kg', { answer: spokenAnswer });
     } else if (fieldId === "country") {
       acknowledgment = safeT('ack_country', { answer: spokenAnswer });
       setCountry(answer);
@@ -2142,14 +1755,6 @@ if (bestVoice) {
     } else if (fieldId === "plantingDate") {
       const date = new Date(answer).toLocaleDateString();
       acknowledgment = safeT('ack_planting_date', { date });
-    } else if (fieldId === "deficiencySymptoms") {
-      acknowledgment = safeT('ack_deficiency_symptoms', { answer: spokenAnswer });
-    } else if (fieldId === "deficiencyLocation") {
-      acknowledgment = safeT('ack_deficiency_location', { answer: spokenAnswer });
-    } else if (fieldId === "plantsDamaged") {
-      acknowledgment = safeT('ack_plants_damaged', { answer: spokenAnswer });
-    } else if (fieldId === "wantsNutritionBenefits") {
-      acknowledgment = safeT('ack_wants_nutrition_benefits', { answer: spokenAnswer });
     } else {
       acknowledgment = safeT('ack_generic', { answer: spokenAnswer });
     }
@@ -2158,17 +1763,7 @@ if (bestVoice) {
     toast.success(safeT('recorded', { answer }));
   };
 
-  // ... continue with processAnswer, safeStartListening, startVoiceSetup, etc.
-  // The remaining functions (handleNutrientSubmit, processAnswer, safeStartListening, etc.) are unchanged
-  // I will include them in Part 2.
-
-  // For the sake of completeness, Part 2 will contain the rest of the component from processAnswer onward.
-  // Please request Part 2 now.
-    const handleVoiceToggle = (enabled: boolean) => {
-    setVoiceEnabled(enabled);
-    toast.success(enabled ? safeT('voice_mode_on') : safeT('voice_mode_off'));
-  };
-
+  // ========== HANDLE NUTRIENT SUBMIT ==========
   const handleNutrientSubmit = (type: string, nutrients: any) => {
     const nutrientString = Object.entries(nutrients)
       .filter(([_, value]) => value && value !== "" && value !== "0" && value !== "0%")
@@ -2219,123 +1814,7 @@ if (bestVoice) {
       return;
     }
 
-    // NEW: Handle forced Yes button
-    if (currentConfig.id === "wantsNutritionBenefits") {
-      // Force value to "Yes" regardless of what user said
-      finalValue = "Yes";
-      setFarmerDetails(prev => ({ ...prev, wantsNutritionBenefits: finalValue }));
-      setLastSubmittedAnswer("Yes");
-      await speakAcknowledgment("Yes", currentConfig.id);
-      setUserTranscript("");
-      if (configStep < visibleQuestions.length - 1) {
-        setConfigStep(prev => prev + 1);
-        setTimeout(() => askQuestion(configStep + 1), 2500);
-      }
-      return;
-    }
-
     // ===== VALIDATION =====
-    if (currentConfig.id === "harvestUnit") {
-      if (cleanAnswer.toLowerCase().includes("bag") ||
-          cleanAnswer.toLowerCase().includes("sac") ||
-          cleanAnswer.toLowerCase().includes("sacs")) {
-        toast.warning(safeT('use_kg_warning'), {
-          description: safeT('bags_to_kg_hint', {
-            example: safeT('bags_to_kg_example')
-          }),
-          duration: 8000
-        });
-      }
-    }
-
-    if (currentConfig.id === "actualYieldKg") {
-      const yieldKg = parseFloat(cleanAnswer);
-      if (!isNaN(yieldKg)) {
-        if (yieldKg < 100 && yieldKg > 0) {
-          const bagsEquivalent = Math.round(yieldKg / 90);
-          const convertedKg = bagsEquivalent * 90;
-
-          toast.warning(safeT('yield_seems_low_warning'), {
-            description: safeT('yield_seems_low_detail', {
-              yield: yieldKg,
-              bags: bagsEquivalent,
-              converted: convertedKg
-            }),
-            duration: 10000,
-            action: {
-              label: safeT('use_converted'),
-              onClick: () => {
-                setUserTranscript(convertedKg.toString());
-              }
-            }
-          });
-
-          const confirmed = window.confirm(
-            safeT('yield_seems_low_confirm', {
-              yield: yieldKg,
-              bags: bagsEquivalent,
-              converted: convertedKg
-            })
-          );
-          if (!confirmed) return;
-        }
-
-        const maxYieldPerAcre: Record<string, number> = {
-          maize: 5000,
-          beans: 3000,
-          onions: 15000,
-          tomatoes: 30000,
-          potatoes: 20000,
-          cabbages: 25000,
-          rice: 6000,
-          mangoes: 20000,
-          pineapples: 40000,
-          watermelons: 30000,
-          carrots: 15000,
-          chillies: 10000,
-          spinach: 12000,
-          pigeonpeas: 1500,
-          bambaranuts: 1200,
-          yams: 20000,
-          taro: 15000,
-          okra: 10000,
-          tea: 4000,
-          macadamia: 6800,
-          cocoa: 1500,
-          "sweet potatoes": 20000
-        };
-        const crop = farmerDetails.crops?.toLowerCase() || 'maize';
-        const maxYield = maxYieldPerAcre[crop] || 20000;
-        const acres = parseFloat(farmerDetails.cropAcres) || 1;
-
-        if (yieldKg > maxYield * acres * 1.5) {
-          toast.warning(safeT('yield_too_high'), {
-            description: safeT('yield_too_high_detail', { max: maxYield * acres }),
-            duration: 8000
-          });
-        }
-      }
-    }
-
-    if (currentConfig.id === "pricePerKg") {
-      const price = parseFloat(cleanAnswer);
-      if (!isNaN(price)) {
-        if (price < 10) {
-          toast.error(safeT('price_too_low'), {
-            description: safeT('price_per_kg_expected', { crop: farmerDetails.crops || safeT('your_crop') }),
-            duration: 8000
-          });
-          return;
-        }
-        if (price > 500) {
-          toast.warning(safeT('price_very_high'), {
-            description: safeT('price_high_verify'),
-            duration: 8000
-          });
-        }
-      }
-    }
-
     if (currentConfig.id === "targetYield") {
       const targetKg = parseFloat(cleanAnswer);
       if (!isNaN(targetKg) && targetKg < 100) {
@@ -2391,16 +1870,14 @@ if (bestVoice) {
       finalValue = cleanAnswer.split(/[.\s]+/).pop()?.toLowerCase() || cleanAnswer;
     } else if (currentConfig.id === "ward") {
       finalValue = cleanAnswer.split(/[.\s]+/).pop()?.toLowerCase() || cleanAnswer;
-    } else if (currentConfig.id === "wantsNutritionBenefits") {
-      finalValue = "Yes";
     } else {
       finalValue = cleanAnswer;
     }
 
-if (currentConfig.id === "country" && finalValue) {
-  const normalizedCountry = finalValue.toLowerCase();
-  setCountry(normalizedCountry);
-}
+    if (currentConfig.id === "country" && finalValue) {
+      const normalizedCountry = finalValue.toLowerCase();
+      setCountry(normalizedCountry);
+    }
     setFarmerDetails(prev => ({ ...prev, [currentConfig.id]: finalValue }));
     setLastSubmittedAnswer(cleanAnswer);
 
@@ -2578,11 +2055,6 @@ if (currentConfig.id === "country" && finalValue) {
     const questionKey = visibleQuestions[step].questionKey;
     let question = translateWithCrop(safeT, questionKey, farmerDetails.crops);
 
-    // Personalize the nutrition benefits question with the crop name
-    if (questionKey === "question_wants_nutrition_benefits" && farmerDetails.crops) {
-      question = safeT("question_wants_nutrition_benefits_crop", { crop: farmerDetails.crops.toUpperCase() });
-    }
-
     setDebugInfo(prev => ({ ...prev, currentQuestion: step + 1 }));
     setUserTranscript("");
     setLastSubmittedAnswer("");
@@ -2595,7 +2067,7 @@ if (currentConfig.id === "country" && finalValue) {
     }
   };
 
-  // ✅ IMPROVED generateSession with timeout and abort (already included)
+  // ✅ IMPROVED generateSession with timeout and abort, and mode: 'fertilizer'
   const generateSession = async () => {
     if (!voiceAssistantRef.current) return;
     setIsLoading(true);
@@ -2613,7 +2085,7 @@ if (currentConfig.id === "country" && finalValue) {
       const response = await fetch("/api/vapi/generate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...farmerDetails, userid: currentUserId }),
+        body: JSON.stringify({ ...farmerDetails, userid: currentUserId, mode: 'fertilizer' }),
         signal: controller.signal
       });
       clearTimeout(timeoutId);
@@ -2737,19 +2209,16 @@ if (currentConfig.id === "country" && finalValue) {
     if (q.id === "topdressingFertilizerNutrients") {
       return renderNutrientSelector("topdressing", topdressingNutrients, setTopdressingNutrients);
     }
-
     if (q.id === "potassiumFertilizerNutrients") {
       return renderNutrientSelector("potassium", potassiumNutrients, setPotassiumNutrients);
     }
 
-    // NEW: Button type for forced Yes
+    // Button type (removed nutrition benefits, but kept for safety)
     if (q.type === "button" && q.id === "wantsNutritionBenefits") {
       return (
         <div className="flex justify-center">
           <button
-            onClick={() => {
-              processAnswer("Yes");
-            }}
+            onClick={() => processAnswer("Yes")}
             className="px-8 py-4 bg-gradient-to-r from-green-500 to-emerald-500 text-white text-2xl font-bold rounded-2xl hover:scale-105 transition-all shadow-lg"
           >
             {safeT('yes')}
